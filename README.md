@@ -70,11 +70,39 @@ OpenSpec verwaltet Änderungsvorschläge unter `openspec/changes/` und
 Spezifikationen unter `openspec/specs/`. Die OpenHands-Skills sind im Repository
 enthalten. Mit `/openspec-propose` startest du dort einen Änderungsvorschlag.
 
-Für die CLI brauchst du Node.js ab 22.20.0. Führe im Projektverzeichnis aus:
+Für die OpenSpec-CLI brauchst du Node.js ab 22.20.0 und npm. Die
+OpenHands-Skills rufen `openspec` direkt auf. Deshalb reicht der einmalige
+`npx`-Aufruf nicht: Er stellt die CLI nur für diesen einen Befehl bereit.
+
+Installiere die festgelegte Version einmalig im Benutzerbereich (ohne
+Administratorrechte) und ergänze den npm-Bin-Ordner in der `PATH` der
+OpenHands-Agent-Umgebung:
 
 ```bash
-npx --yes --package=@fission-ai/openspec@2.2.0 -- openspec list
+npm install --global --prefix "$HOME/.local" @fission-ai/openspec@2.2.0
+export PATH="$HOME/.local/bin:$PATH"
+openspec --version
+openspec list --json
 ```
+
+Die Version muss `2.2.0` ausgeben. Der `export` gilt nur für die aktuelle
+Shell. Damit OpenHands-Skills `openspec` in ihren Terminal-Aufrufen finden,
+muss `~/.local/bin` in der `PATH` des Agenten enthalten sein. In einer
+flüchtigen Agent-Umgebung installiere die CLI zu Beginn jeder Sitzung oder
+führe alle OpenSpec-Befehle gemeinsam in derselben Shell mit
+`npm exec --yes --package=@fission-ai/openspec@2.2.0 --call '…'` aus.
+
+Danach im Projektverzeichnis vor dem ersten Änderungsvorschlag prüfen:
+
+```bash
+openspec context --json
+openspec list --json
+```
+
+`context` und `list` müssen einen Projekt-Root unter `openspec/` anzeigen.
+Starte anschließend `/openspec-propose` oder `/openspec-apply-change` in
+OpenHands. Bei Rückfragen pausiert der Agent und fragt hier im Chat; er setzt
+seine Arbeit nach deiner Antwort fort.
 
 OpenSpec ist ein Entwicklungswerkzeug. Das Spiel braucht weiterhin keinen Build-Schritt.
 
